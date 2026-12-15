@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1 align="center" style="color:blue;">Money tracker</h1>
+
+    <label for="sender">Sender</label>
+    <input type="text" placeholder="Enter your name"><br><br>
+
+    <label for="Receiver">Receiver</label>
+    <select>
+        <option value=""></option>
+        <option value="Adi">Adi</option>
+        <option value="Anil">Anil</option>
+        <option value="Chaitanya">Chaitanya</option>
+    </select><br><br>
+
+    <label for="Value">Money</label>
+    <input type="number"><br><br>
+
+    <button onclick="alert('you want ot send money right now')">Send</button>
+
+    <script>
+        // setTimeout(function(){
+        //     alert("this is the time to transfer the money");
+        // }, 3000)
+        function setRemainder() {
+            let now = new Date();
+            let remainderDate = new Date(now);
+            remainderDate.setMonth(remainderDate.getMonth() + 1);
+            localStorage.SetItem("remainderDate", remainderDate.getTime());
+            alert("Remainder set for: " + remainderDate.toDateString());
+        }
+        function CheckRemainder() {
+            let savedtime = localStorage.getitem("remainderDate");
+            if (savedtime) {
+                let remainderDate = new Date(parseInt(savedtime))
+                let now = new Date();
+                if (now >= remainderDate) {
+                    console.log("it`s time to send money to your children!")
+                    localStorage.removeitem("remainderDate")
+                } else {
+                    setTimeout(checkRemainder, 60000);
+                }
+            }
+
+        }
+        checkremainder();
+        function sendMoney() {
+            let amount = document.getElementById("amount").value;
+            let note = document.getElementById("note").value;
+
+            if (amount === "" || note === "") {
+                alert("Please enter amount and note!");
+                return;
+            }
+
+            let history = JSON.parse(localStorage.getItem("transactionHistory")) || [];
+
+            let transaction = {
+                amount: parseFloat(amount),
+                note: note,
+                date: new Date().toLocaleString()
+            };
+
+            history.push(transaction);
+            localStorage.setItem("transactionHistory", JSON.stringify(history));
+
+            alert("Money sent successfully!");
+            showHistory(); // show updated list
+        }
+
+        // Show history from localStorage
+        function showHistory() {
+            let history = JSON.parse(localStorage.getItem("transactionHistory")) || [];
+            let historyList = document.getElementById("historyList");
+
+            historyList.innerHTML = "";
+        }
+
+
+    </script>
+
+</body>
+
+</html>!
